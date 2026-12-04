@@ -1,10 +1,12 @@
+// Copyright © 2026 Route 9
+//
+// This software is released under the MIT License.
+// https://opensource.org/licenses/MIT
+
 import { readFileSync } from "node:fs";
 
 const tales = JSON.parse(
-    readFileSync(
-        new URL("../data/tales.json", import.meta.url),
-        "utf8",
-    ),
+    readFileSync(new URL("../data/tales.json", import.meta.url), "utf8"),
 );
 
 if (!Array.isArray(tales) || tales.length === 0) {
@@ -14,11 +16,7 @@ if (!Array.isArray(tales) || tales.length === 0) {
 const fields = ["title", "region", "text", "source"];
 
 for (const [index, tale] of tales.entries()) {
-    if (
-        tale === null ||
-        typeof tale !== "object" ||
-        Array.isArray(tale)
-    ) {
+    if (tale === null || typeof tale !== "object" || Array.isArray(tale)) {
         throw new Error(`Invalid tale at index ${index}`);
     }
 
@@ -27,9 +25,7 @@ for (const [index, tale] of tales.entries()) {
             typeof tale[field] !== "string" ||
             tale[field].trim().length === 0
         ) {
-            throw new Error(
-                `Invalid field '${field}' in tale ${index}`,
-            );
+            throw new Error(`Invalid field '${field}' in tale ${index}`);
         }
     }
 }

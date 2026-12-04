@@ -20,7 +20,7 @@ export default {
             return new Response("Method Not Allowed\n", {
                 status: 405,
                 headers: {
-                    "Allow": "GET",
+                    Allow: "GET",
                     "Content-Type": "text/plain; charset=utf-8",
                 },
             });
