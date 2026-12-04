@@ -1,0 +1,19 @@
+{
+  "name": "kwaidan-rest-ts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+      "validate": "node scripts/validate-tales.mjs",
+      "check": "tsc --noEmit",
+      "build": "npm run validate && npm run check",
+      "dev": "wrangler dev",
+      "deploy": "wrangler deploy"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,13 @@
+name = "kwaidan"
+main = "src/index.ts"
+compatibility_date = "2026-11-29"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "kwaidan.route9.dev"
+custom_domain = true
+
+[build]
+command = "npm run build"
+watch_dir = ["data", "scripts", "src"]
