@@ -27,16 +27,9 @@ export default {
         }
 
         // The dataset is guaranteed to be non-empty by build-time validation.
-        const index = randomUint32() % TALES.length;
+        const index = Math.floor(Math.random() * TALES.length);
         const tale = TALES[index];
 
         return Response.json(tale);
     },
 };
-
-function randomUint32(): number {
-    const values = new Uint32Array(1);
-    crypto.getRandomValues(values);
-
-    return values[0];
-}
